@@ -538,7 +538,7 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
   <details><summary>Can someone join without me knowing?</summary><p>With the default settings they need one of these: your invite link, a saved device you allowed to reconnect, or your own Desklasso account.</p></details>
   <details><summary>Can I host from Linux?</summary><p>Yes, with any of the Linux downloads. The AppImage hosts too, on Arch, Fedora, Ubuntu and other recent distros. On Wayland your desktop asks which screen to share. The <a href="linux.html">Linux guide</a> covers installing, the self-test and fixes.</p></details>
   <details><summary>How do I get updates?</summary><p>Desklasso looks for new versions by itself. Windows and the Linux AppImage download the update and use it the next time you open Desklasso. Android, .deb and .rpm show Update now and ask you to confirm. If Android refuses an update, uninstall Desklasso and install the new version.</p></details>
-  <details><summary>Is there a Mac or iPhone version?</summary><p>Not at the moment. Desklasso hosts on Windows and Linux, and you can view from Windows, Android and Linux.</p></details>
+  <details><summary>Is there a Mac or iPhone version?</summary><p>Not at the moment. Desklasso hosts on Windows and Linux, and you can view from Windows, Android, Linux and Chromebooks.</p></details>
   <details><summary>What does it cost?</summary><p>Nothing. Desklasso is free to download and has no ads.</p></details>
  </div></div>
  <nav class="pagecards" aria-label="Guides"><a href="start.html"><b>Your first stream</b><span>Host, invite and join in four steps</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Install, the self-test and fixes</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay in three minutes</span></a></nav>
@@ -692,9 +692,9 @@ c.onpointerdown=e=>{const q=c.getBoundingClientRect(),far=k=>{const [x,y]=pos(k)
 
 /* ---- Downloads ---- */
 const page="https://vibexme.github.io/Desklasso/",base="https://github.com/VibeXme/Desklasso/releases/latest/download/";
-const files=[["Windows","Host or view. Windows 10 and 11, one file, no installer.","Desklasso.exe","win"],["Android","View and control. Android 8 or later.","Desklasso-Android-arm64.apk","and"],
+const files=[["Windows","Host or view. Windows 10 and 11, one file, no installer.","Desklasso.exe","win"],["Android","View and control. Android 8 or later.","Desklasso-Android-arm64.apk","and"],["Chromebook","View and control, or show its screen. Needs a few setup steps.","Desklasso-Chromebook.apk","cros"],
  ["Linux .deb","Host or view. For Debian and Ubuntu.","Desklasso-Linux-amd64.deb","lin"],["Linux .rpm","Host or view. For Fedora and similar.","Desklasso-Linux-x86_64.rpm",""],["Arch Linux","Host or view. Put it with vmax.install and run makepkg -si.","PKGBUILD",""],["Linux AppImage","Host or view. One file for Arch, Fedora, Ubuntu and most 64-bit distros.","Desklasso-Linux-x86_64.AppImage",""]];
-const ua=navigator.userAgent,os=/Android/i.test(ua)?"and":/Windows/i.test(ua)?"win":/Linux|X11/i.test(ua)?"lin":"";
+const ua=navigator.userAgent,os=/CrOS/.test(ua)?"cros":/Android/i.test(ua)?"and":/Windows/i.test(ua)?"win":/Linux|X11/i.test(ua)?"lin":"";
 const mine=files.find(f=>f[3]&&f[3]===os)||files[0];
 $("mname").textContent="Desklasso for "+mine[0];
 $("mtext").textContent=mine[1]+(os?"":" Desklasso doesn't run on Mac or iPhone yet, so get this for the PC you want to share.");
@@ -702,6 +702,7 @@ $("mget").href=base+mine[2];
 $("files").innerHTML=files.filter(f=>f!==mine).map(f=>`<li><a href="${base+f[2]}"><strong>${f[0]}</strong><span>${f[1]}</span><em data-f="${f[2]}">Download</em></a></li>`).join("");
 if(os){$("get").href=base+mine[2];$("get").textContent="Download for "+mine[0]}
 if(os==="and")$("both").innerHTML="<strong>Your PC needs Desklasso too.</strong> On the PC, open vibexme.github.io/Desklasso and download it there.";
+if(os==="cros")$("both").innerHTML='<strong>Chromebooks need a few extra steps.</strong> <a href="https://github.com/VibeXme/Desklasso#chromebook">See how to install it</a>.';
 fetch("https://api.github.com/repos/VibeXme/Desklasso/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
  const v=String(r.tag_name).replace(/^v/,""),day=new Date(r.published_at).toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"});
  $("ver").textContent=`Version ${v}, released ${day}`;$("newsh").textContent="What's new in "+v;
