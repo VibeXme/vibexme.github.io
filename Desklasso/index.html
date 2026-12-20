@@ -6,7 +6,7 @@
 <title>Desklasso: free remote desktop and PC game streaming app</title>
 <meta name="description" content="Desklasso (formerly VmaX) is a free remote desktop and game streaming app. Play and control your Windows or Linux PC from an Android phone or another PC. Download it or try the demo.">
 <link rel="canonical" href="https://vibexme.github.io/Desklasso/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desklasso","alternateName":"VmaX","url":"https://vibexme.github.io/Desklasso/","image":"https://vibexme.github.io/Desklasso/img/vmax-icon.png","description":"Free remote desktop and game streaming app for Windows, Android and Linux.","operatingSystem":"Windows, Android, Linux","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/VibeXme/VmaX/releases/latest","author":{"@type":"Organization","name":"VibeXme","url":"https://github.com/VibeXme"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desklasso","alternateName":"VmaX","url":"https://vibexme.github.io/Desklasso/","image":"https://vibexme.github.io/Desklasso/img/vmax-icon.png","description":"Free remote desktop and game streaming app for Windows, Android and Linux.","operatingSystem":"Windows, Android, Linux","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/VibeXme/Desklasso/releases/latest","author":{"@type":"Organization","name":"VibeXme","url":"https://github.com/VibeXme"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta name="theme-color" content="#19dceb">
 <meta property="og:title" content="Desklasso: play your PC from your phone">
 <meta property="og:description" content="Stream your Windows or Linux PC to another PC or an Android phone. Try the demo in your browser.">
@@ -522,7 +522,7 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
   <div class="side">
    <div class="other" id="other"><img id="qr" src="img/qr.svg" width="132" height="132" alt="QR code that opens this page">
     <div><h3 id="oh">Get it on your phone too</h3><p id="op">Point your phone's camera at the code to open this page there.</p><button class="btn line small" id="copy" type="button">Copy this page's link</button></div></div>
-   <div><h3 id="newsh">What's new</h3><p id="focus"></p><ul id="news" hidden></ul><p><a href="https://github.com/VibeXme/VmaX/releases/latest">Read the release notes</a></p></div>
+   <div><h3 id="newsh">What's new</h3><p id="focus"></p><ul id="news" hidden></ul><p><a href="https://github.com/VibeXme/Desklasso/releases/latest">Read the release notes</a></p></div>
   </div>
  </div>
 </div></section>
@@ -547,8 +547,8 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
 
 <footer class="ink"><div class="in">
  <div><a class="brand" href="#sentinel"><img src="img/vmax-icon.png" width="40" height="40" alt="">Desklasso</a><p>Remote desktop and game streaming for Windows, Linux and Android. Made by VibeXme.</p></div>
- <div><h2>Product</h2><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#download">Download</a></li><li><a href="https://github.com/VibeXme/VmaX/releases">All versions</a></li></ul></div>
- <div><h2>Support</h2><ul><li><a href="start.html">Your first stream</a></li><li><a href="linux.html">Desklasso on Linux</a></li><li><a href="away.html">Play away from home</a></li><li><a href="#help">Fix stutter</a></li><li><a href="https://github.com/VibeXme/VmaX/issues">Report a problem</a></li><li><a href="https://github.com/VibeXme/VmaX">Source on GitHub</a></li></ul></div>
+ <div><h2>Product</h2><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#download">Download</a></li><li><a href="https://github.com/VibeXme/Desklasso/releases">All versions</a></li></ul></div>
+ <div><h2>Support</h2><ul><li><a href="start.html">Your first stream</a></li><li><a href="linux.html">Desklasso on Linux</a></li><li><a href="away.html">Play away from home</a></li><li><a href="#help">Fix stutter</a></li><li><a href="https://github.com/VibeXme/Desklasso/issues">Report a problem</a></li><li><a href="https://github.com/VibeXme/Desklasso">Source on GitHub</a></li></ul></div>
  <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="license.html">Licence</a></li></ul></div>
 </div></footer>
 
@@ -691,7 +691,7 @@ c.onpointerdown=e=>{const q=c.getBoundingClientRect(),far=k=>{const [x,y]=pos(k)
 }
 
 /* ---- Downloads ---- */
-const page="https://vibexme.github.io/Desklasso/",base="https://github.com/VibeXme/VmaX/releases/latest/download/";
+const page="https://vibexme.github.io/Desklasso/",base="https://github.com/VibeXme/Desklasso/releases/latest/download/";
 const files=[["Windows","Host or view. Windows 10 and 11, one file, no installer.","Desklasso.exe","win"],["Android","View and control. Android 8 or later.","Desklasso-Android-arm64.apk","and"],
  ["Linux .deb","Host or view. For Debian and Ubuntu.","Desklasso-Linux-amd64.deb","lin"],["Linux .rpm","Host or view. For Fedora and similar.","Desklasso-Linux-x86_64.rpm",""],["Arch Linux","Host or view. Put it with vmax.install and run makepkg -si.","PKGBUILD",""],["Linux AppImage","Host or view. One file for Arch, Fedora, Ubuntu and most 64-bit distros.","Desklasso-Linux-x86_64.AppImage",""]];
 const ua=navigator.userAgent,os=/Android/i.test(ua)?"and":/Windows/i.test(ua)?"win":/Linux|X11/i.test(ua)?"lin":"";
@@ -702,7 +702,7 @@ $("mget").href=base+mine[2];
 $("files").innerHTML=files.filter(f=>f!==mine).map(f=>`<li><a href="${base+f[2]}"><strong>${f[0]}</strong><span>${f[1]}</span><em data-f="${f[2]}">Download</em></a></li>`).join("");
 if(os){$("get").href=base+mine[2];$("get").textContent="Download for "+mine[0]}
 if(os==="and")$("both").innerHTML="<strong>Your PC needs Desklasso too.</strong> On the PC, open vibexme.github.io/Desklasso and download it there.";
-fetch("https://api.github.com/repos/VibeXme/VmaX/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+fetch("https://api.github.com/repos/VibeXme/Desklasso/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
  const v=String(r.tag_name).replace(/^v/,""),day=new Date(r.published_at).toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"});
  $("ver").textContent=`Version ${v}, released ${day}`;$("newsh").textContent="What's new in "+v;
  for(const a of r.assets){const mb=`${Math.round(a.size/1048576)} MB`,e=document.querySelector(`[data-f="${CSS.escape(a.name)}"]`);if(e)e.textContent="Download, "+mb;
