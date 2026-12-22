@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vibexme.github.io/Desklasso/sitemap.xml

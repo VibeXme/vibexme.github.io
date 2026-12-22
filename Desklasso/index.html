@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desklasso: free remote desktop and PC game streaming app</title>
-<meta name="description" content="Desklasso (formerly VmaX) is a free remote desktop and game streaming app. Play and control your Windows or Linux PC from an Android phone or another PC. Download it or try the demo.">
+<meta name="description" content="Desklasso (formerly VmaX) is a free remote desktop and game streaming app. Play and control your Windows or Linux PC from an Android phone, a Chromebook or another PC. No account needed.">
 <link rel="canonical" href="https://vibexme.github.io/Desklasso/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desklasso","alternateName":"VmaX","url":"https://vibexme.github.io/Desklasso/","image":"https://vibexme.github.io/Desklasso/img/vmax-icon.png","description":"Free remote desktop and game streaming app for Windows, Android and Linux.","operatingSystem":"Windows, Android, Linux","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/VibeXme/Desklasso/releases/latest","author":{"@type":"Organization","name":"VibeXme","url":"https://github.com/VibeXme"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desklasso","alternateName":"VmaX","url":"https://vibexme.github.io/Desklasso/","image":"https://vibexme.github.io/Desklasso/img/vmax-icon.png","description":"Free remote desktop and game streaming app for Windows, Linux, Android and Chromebooks.","operatingSystem":"Windows, Linux, Android, ChromeOS","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/VibeXme/Desklasso/releases/latest","author":{"@type":"Organization","name":"VibeXme","url":"https://github.com/VibeXme"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta name="theme-color" content="#19dceb">
 <meta property="og:title" content="Desklasso: play your PC from your phone">
 <meta property="og:description" content="Stream your Windows or Linux PC to another PC or an Android phone. Try the demo in your browser.">
@@ -563,14 +563,14 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
   <details><summary>Is there a Mac or iPhone version?</summary><p>Not at the moment. Desklasso hosts on Windows and Linux, and you can view from Windows, Android, Linux and Chromebooks.</p></details>
   <details><summary>What does it cost?</summary><p>Nothing. Desklasso is free to download and has no ads.</p></details>
  </div></div>
- <nav class="pagecards" aria-label="Guides"><a href="start.html"><b>Your first stream</b><span>Host, invite and join in four steps</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Commands for your distro, and fixes</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay in three minutes</span></a></nav>
+ <nav class="pagecards" aria-label="Guides"><a href="start.html"><b>Your first stream</b><span>Host, invite and join in four steps</span></a><a href="play-pc-games-on-phone.html"><b>Play PC games on your phone</b><span>Touch controls, controllers and data use</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Commands for your distro, and fixes</span></a><a href="chromebook.html"><b>Desklasso on a Chromebook</b><span>Install it, control your PC, share the screen</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay in three minutes</span></a><a href="compare.html"><b>Desklasso and other apps</b><span>Next to Parsec, Moonlight and Steam Link</span></a></nav>
 </div></section>
 </main>
 
 <footer class="ink"><div class="in">
- <div><a class="brand" href="#sentinel"><img src="img/vmax-icon.png" width="40" height="40" alt="">Desklasso</a><p>Remote desktop and game streaming for Windows, Linux and Android. Made by VibeXme.</p></div>
+ <div><a class="brand" href="#sentinel"><img src="img/vmax-icon.png" width="40" height="40" alt="">Desklasso</a><p>Remote desktop and game streaming for Windows, Linux, Android and Chromebooks. Made by VibeXme.</p></div>
  <div><h2>Product</h2><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#download">Download</a></li><li><a href="https://github.com/VibeXme/Desklasso/releases">All versions</a></li></ul></div>
- <div><h2>Support</h2><ul><li><a href="start.html">Your first stream</a></li><li><a href="linux.html">Desklasso on Linux</a></li><li><a href="away.html">Play away from home</a></li><li><a href="#help">Fix stutter</a></li><li><a href="https://github.com/VibeXme/Desklasso/issues">Report a problem</a></li><li><a href="https://github.com/VibeXme/Desklasso">Source on GitHub</a></li></ul></div>
+ <div><h2>Support</h2><ul><li><a href="start.html">Your first stream</a></li><li><a href="play-pc-games-on-phone.html">Play PC games on your phone</a></li><li><a href="linux.html">Desklasso on Linux</a></li><li><a href="chromebook.html">Desklasso on a Chromebook</a></li><li><a href="away.html">Play away from home</a></li><li><a href="compare.html">Desklasso and other apps</a></li><li><a href="#help">Fix stutter</a></li><li><a href="https://github.com/VibeXme/Desklasso/issues">Report a problem</a></li><li><a href="https://github.com/VibeXme/Desklasso">Source on GitHub</a></li></ul></div>
  <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="license.html">Licence</a></li></ul></div>
 </div></footer>
 
@@ -725,7 +725,7 @@ $("files").innerHTML=files.filter(f=>f!==mine).map(f=>`<li><a href="${f[2]==="PK
 if(os){$("get").href=base+mine[2];$("get").textContent="Download for "+mine[0]}
 if(os==="and")$("both").innerHTML="<strong>Your PC needs Desklasso too.</strong> On the PC, open vibexme.github.io/Desklasso and download it there.";
 if(os==="lin")$("both").innerHTML='<strong>On Arch, or want the exact commands?</strong> The <a href="linux.html">Linux guide</a> has them for your distro.';
-if(os==="cros")$("both").innerHTML='<strong>Chromebooks need a few extra steps.</strong> <a href="https://github.com/VibeXme/Desklasso#chromebook">See how to install it</a>.';
+if(os==="cros")$("both").innerHTML='<strong>Chromebooks need a few extra steps.</strong> <a href="chromebook.html">See how to install it</a>.';
 fetch("https://api.github.com/repos/VibeXme/Desklasso/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
  const v=String(r.tag_name).replace(/^v/,""),day=new Date(r.published_at).toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"});
  $("ver").textContent=`Version ${v}, released ${day}`;$("newsh").textContent="What's new in "+v;
