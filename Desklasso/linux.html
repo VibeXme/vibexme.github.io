@@ -69,6 +69,8 @@
  <ul class="list">
   <li><strong>Viewers can watch but not control the PC</strong>Press <b>Install controller driver</b> on the Host page, then sign out and back in.</li>
   <li><strong>The viewer is stuck on “Awaiting keyframe”</strong>Your PC is missing the H.264 decoder. Install it for your distro below.</li>
+  <li><strong>The window stays blank with an NVIDIA card</strong>Update to 7.13.1 or later. On an older version, start Desklasso with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> in front of the command.</li>
+  <li><strong>The picture stops because the graphics card fails</strong>From 7.13.1, Desklasso switches to software. That uses more of your processor.</li>
   <li><strong>Text typed on a phone comes out wrong</strong>On Wayland desktops that don't let apps type text, phone typing needs a US keyboard layout on the PC.</li>
   <li><strong>Push-to-talk or the overlay keys do nothing in a game</strong>On Wayland these keys only work while Desklasso is in front. On X11 they work everywhere.</li>
  </ul>
