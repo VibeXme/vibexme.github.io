@@ -45,7 +45,8 @@ if(box&&window.vmaxTheme){
  document.addEventListener("click",e=>{if(!det.contains(e.target))det.open=false});
 }
 /* Tiles and guide cards lean toward the pointer. */
-if(!still&&matchMedia("(hover:hover)").matches)for(const el of document.querySelectorAll(".tile,.next a")){
+/* Pages with the calm look keep their cards still. */
+if(!still&&!document.documentElement.classList.contains("calm")&&matchMedia("(hover:hover)").matches)for(const el of document.querySelectorAll(".tile,.next a")){
  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateY(-3px)`});
  el.addEventListener("pointerleave",()=>{el.style.transform=""})}
 }
