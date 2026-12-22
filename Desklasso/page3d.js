@@ -58,7 +58,7 @@ const SCENES={
   }},
  /* A laptop running the self-test. */
  laptop(R,ui){
-  const lines=["$ ./Desklasso-Linux-x86_64.AppImage --self-test","Screen capture ......... ok","Video encoding ......... ok","Video decoding ......... ok","Ready to host and view."];
+  const lines=["$ ./Desklasso-Linux-x86_64.AppImage --self-test","PipeWire running: yes","vah264enc: yes","Captured and encoded 30 pictures","with VA-API H.264, decoded 30"];
   let start=performance.now();ui.onpress=t=>{start=t};ui.label("Click to run it again",true);
   return (t,M,o)=>{
    const {M3}=R,lid=turn(M.translate(0,-.45,0),1,0,0,-14);
@@ -69,9 +69,9 @@ const SCENES={
    const p0=onto(o.PV,S,[-1.18,.64,.04],o.w,o.h),p1=onto(o.PV,S,[1.18,.64,.04],o.w,o.h),p2=onto(o.PV,S,[-1.18,-.64,.04],o.w,o.h);
    o.after(g=>{if(!p0||!p1||!p2)return;const W=720,H=396;g.setTransform((p1[0]-p0[0])/W,(p1[1]-p0[1])/W,(p2[0]-p0[0])/H,(p2[1]-p0[1])/H,p0[0],p0[1]);
     g.font="25px ui-monospace,Consolas,monospace";g.textBaseline="top";const n=(t-start)/28;let left=still?1e9:n;
-    let cx=18,cy=26;lines.forEach((L,i)=>{const k=Math.max(0,Math.min(L.length,Math.floor(left)));left-=L.length+12;if(!k)return;const s=L.slice(0,k),ok=s.endsWith(" ok"),y=26+i*56;
-     g.fillStyle=i===0?"#9fb6c3":i===4?C.cyan:"#e8f4f8";const body=ok?s.slice(0,-2):s;g.fillText(body,18,y);cx=18+g.measureText(body).width;cy=y;
-     if(ok){g.fillStyle="#7ee08f";g.fillText("✓ ok",cx,y);cx+=g.measureText("✓ ok").width}});
+    let cx=18,cy=26;lines.forEach((L,i)=>{const k=Math.max(0,Math.min(L.length,Math.floor(left)));left-=L.length+12;if(!k)return;const s=L.slice(0,k),ok=s.endsWith(": yes"),y=26+i*56;
+     g.fillStyle=i===0?"#9fb6c3":i===4?C.cyan:"#e8f4f8";const body=ok?s.slice(0,-3):s;g.fillText(body,18,y);cx=18+g.measureText(body).width;cy=y;
+     if(ok){g.fillStyle="#7ee08f";g.fillText("yes",cx,y);cx+=g.measureText("yes").width}});
     if(!still&&(t/450|0)%2){g.fillStyle=C.cyan;g.fillRect(cx+6,cy,12,26)}
     g.setTransform(1,0,0,1,0,0)});
   }},

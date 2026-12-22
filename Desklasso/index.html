@@ -163,6 +163,8 @@ button{font:inherit;color:inherit}
 .spec{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
 .spec div{padding:22px 0;border-top:1px solid var(--line)}
 .spec dt{font:600 20px/1.3 var(--head);margin-bottom:6px}
+.groups h3{font:700 24px/1.2 var(--head);margin:44px 0 16px}.groups h3:first-child{margin-top:0}
+@media(min-width:861px){.feat>div:first-child{position:sticky;top:100px}}
 .spec dd{margin:0;color:var(--mid);font-size:16px}
 
 /* Controller */
@@ -440,30 +442,42 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
  <div><h2>Made for games, good for work</h2>
   <p class="lede">One app on both devices. It picks sensible settings by itself, and you can change them.</p>
   <figure><img src="img/app/settings.webp" width="1600" height="1400" alt="Desklasso settings for resolution, frame rate and bitrate" loading="lazy"><figcaption class="quiet">Host settings in Desklasso</figcaption></figure></div>
+ <div class="groups">
+ <h3>Picture and speed</h3>
  <dl class="spec">
   <div><dt>1080p at 60 FPS</dt><dd>That's the default, encoded and decoded on your graphics hardware. Presets go up to 1440p at 120 FPS on a home network.</dd></div>
+  <div><dt>Plain answers when it lags</dt><dd>Desklasso names the cause of a stutter while you stream, and suggests a fix.</dd></div>
+  <div><dt>Settings per game</dt><dd>Each game can have its own bitrate, frame rate and on-screen controller.</dd></div>
+  <div><dt>A screen that fits</dt><dd>On Windows, a virtual screen in the viewer's size can exist just while they watch. It needs a free driver.</dd></div>
+  <div><dt>An overlay for your games</dt><dd>See who is talking, new messages, FPS and ping over the game.</dd></div>
+  <div><dt>A small window on Android</dt><dd>Keep watching while you use another app.</dd></div>
+  <div><dt>Screenshots and recordings</dt><dd>Save the stream you're watching, with sound, on your own device.</dd></div>
+ </dl>
+ <h3>Your phone as the controls</h3>
+ <dl class="spec">
   <div><dt>Your phone is the mouse</dt><dd>Swipe to look around in games, and hold Left or Right to drag or aim.</dd></div>
   <div><dt>PC keys on a phone</dt><dd>A key bar adds Ctrl, Alt, Esc and the F keys, plus Alt+Tab and Task Manager in one tap.</dd></div>
+  <div><dt>Aim by turning the phone</dt><dd>Turn the phone for small moves, on top of the on-screen controller.</dd></div>
+  <div><dt>Pens keep their pressure</dt><dd>Draw on a tablet, and the drawing app on the host gets pressure, tilt and the eraser.</dd></div>
+ </dl>
+ <h3>With friends</h3>
+ <dl class="spec">
   <div><dt>Four players, one PC</dt><dd>Everyone gets a controller slot. The first to join also gets the keyboard and mouse.</dd></div>
   <div><dt>You decide what guests touch</dt><dd>Keyboard, mouse and controller each have a switch, and one button takes all control back.</dd></div>
   <div><dt>One-time links</dt><dd>Make a link for one person that expires, and choose if they get the controller, keyboard or mouse.</dd></div>
   <div><dt>Chat, voice and files</dt><dd>Talk while you play, with push-to-talk if you like. Drop files on the stream to send them.</dd></div>
-  <div><dt>Shared clipboard</dt><dd>Copy on one device and paste on the other. Phones share text. It's off until you turn it on.</dd></div>
   <div><dt>Point and draw</dt><dd>Draw on the shared screen without taking control. Lines fade after a few seconds.</dd></div>
-  <div><dt>Screenshots and recordings</dt><dd>Save the stream you're watching, with sound, on your own device.</dd></div>
-  <div><dt>Settings per game</dt><dd>Each game can have its own bitrate, frame rate and on-screen controller.</dd></div>
+  <div><dt>Shared clipboard</dt><dd>Copy on one device and paste on the other. Phones share text. It's off until you turn it on.</dd></div>
+ </dl>
+ <h3>Your own PC, anywhere</h3>
+ <dl class="spec">
+  <div><dt>Your own devices, no codes</dt><dd>Sign in if you like, and your PC shows up on your phone, ready to connect.</dd></div>
   <div><dt>Wake a sleeping PC</dt><dd>Start your PC from your phone. Its network card must allow it, and away from home another of your devices has to be on there.</dd></div>
   <div><dt>Privacy at the desk</dt><dd>A Windows PC can keep its own monitor black while someone is connected, and lock when they leave. The Start menu and notifications can still show.</dd></div>
-  <div><dt>Aim by turning the phone</dt><dd>Turn the phone for small moves, on top of the on-screen controller.</dd></div>
-  <div><dt>A small window on Android</dt><dd>Keep watching while you use another app.</dd></div>
-  <div><dt>Pens keep their pressure</dt><dd>Draw on a tablet, and the drawing app on the host gets pressure, tilt and the eraser.</dd></div>
-  <div><dt>A screen that fits</dt><dd>On Windows, a virtual screen in the viewer's size can exist just while they watch. It needs a free driver.</dd></div>
-  <div><dt>An overlay for your games</dt><dd>See who is talking, new messages, FPS and ping over the game.</dd></div>
-  <div><dt>In your language</dt><dd>English, Spanish, Portuguese, French, German and Hindi.</dd></div>
-  <div><dt>Your own devices, no codes</dt><dd>Sign in if you like, and your PC shows up on your phone, ready to connect.</dd></div>
-  <div><dt>Plain answers when it lags</dt><dd>Desklasso names the cause of a stutter while you stream, and suggests a fix.</dd></div>
   <div><dt>Stays up to date</dt><dd>Desklasso finds new versions by itself. On Windows, the update is ready the next time you open it.</dd></div>
+  <div><dt>In your language</dt><dd>English, Spanish, Portuguese, French, German and Hindi.</dd></div>
  </dl>
+ </div>
 </div>
 <div class="in keys" id="keys">
  <div><h3>Try the key bar</h3><p>Phone keyboards have no Esc or F5. Desklasso adds the PC keys you need.</p></div>
@@ -549,7 +563,7 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
   <details><summary>Is there a Mac or iPhone version?</summary><p>Not at the moment. Desklasso hosts on Windows and Linux, and you can view from Windows, Android, Linux and Chromebooks.</p></details>
   <details><summary>What does it cost?</summary><p>Nothing. Desklasso is free to download and has no ads.</p></details>
  </div></div>
- <nav class="pagecards" aria-label="Guides"><a href="start.html"><b>Your first stream</b><span>Host, invite and join in four steps</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Install, the self-test and fixes</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay in three minutes</span></a></nav>
+ <nav class="pagecards" aria-label="Guides"><a href="start.html"><b>Your first stream</b><span>Host, invite and join in four steps</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Commands for your distro, and fixes</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay in three minutes</span></a></nav>
 </div></section>
 </main>
 
@@ -701,15 +715,16 @@ c.onpointerdown=e=>{const q=c.getBoundingClientRect(),far=k=>{const [x,y]=pos(k)
 /* ---- Downloads ---- */
 const page="https://vibexme.github.io/Desklasso/",base="https://github.com/VibeXme/Desklasso/releases/latest/download/";
 const files=[["Windows","Host or view. Windows 10 and 11, one file, no installer.","Desklasso.exe","win"],["Android","View and control. Android 8 or later.","Desklasso-Android-arm64.apk","and"],["Chromebook","View and control, or show its screen. Needs a few setup steps.","Desklasso-Chromebook.apk","cros"],
- ["Linux .deb","Host or view. For Debian and Ubuntu.","Desklasso-Linux-amd64.deb","lin"],["Linux .rpm","Host or view. For Fedora and similar.","Desklasso-Linux-x86_64.rpm",""],["Arch Linux","Host or view. Put it with vmax.install and run makepkg -si.","PKGBUILD",""],["Linux AppImage","Host or view. One file for Arch, Fedora, Ubuntu and most 64-bit distros.","Desklasso-Linux-x86_64.AppImage",""]];
-const ua=navigator.userAgent,os=/CrOS/.test(ua)?"cros":/Android/i.test(ua)?"and":/Windows/i.test(ua)?"win":/Linux|X11/i.test(ua)?"lin":"";
-const mine=files.find(f=>f[3]&&f[3]===os)||files[0];
+ ["Linux .deb","Host or view. For Debian and Ubuntu.","Desklasso-Linux-amd64.deb",""],["Linux .rpm","Host or view. For Fedora and similar.","Desklasso-Linux-x86_64.rpm",""],["Arch Linux","Host or view. Five commands to copy.","PKGBUILD",""],["Linux AppImage","Host or view. One file for Arch, Fedora, Ubuntu and most 64-bit distros.","Desklasso-Linux-x86_64.AppImage",""]];
+const ua=navigator.userAgent,lin=/Ubuntu/.test(navigator.userAgent)?"Desklasso-Linux-amd64.deb":/Fedora/.test(navigator.userAgent)?"Desklasso-Linux-x86_64.rpm":"Desklasso-Linux-x86_64.AppImage",os=/CrOS/.test(ua)?"cros":/Android/i.test(ua)?"and":/Windows/i.test(ua)?"win":/Linux|X11/i.test(ua)?"lin":"";
+const mine=files.find(f=>os==="lin"?f[2]===lin:f[3]&&f[3]===os)||files[0];
 $("mname").textContent="Desklasso for "+mine[0];
 $("mtext").textContent=mine[1]+(os?"":" Desklasso doesn't run on Mac or iPhone yet, so get this for the PC you want to share.");
 $("mget").href=base+mine[2];
-$("files").innerHTML=files.filter(f=>f!==mine).map(f=>`<li><a href="${base+f[2]}"><strong>${f[0]}</strong><span>${f[1]}</span><em data-f="${f[2]}">Download</em></a></li>`).join("");
+$("files").innerHTML=files.filter(f=>f!==mine).map(f=>`<li><a href="${f[2]==="PKGBUILD"?"linux.html?on=arch":base+f[2]}"><strong>${f[0]}</strong><span>${f[1]}</span>${f[2]==="PKGBUILD"?"<em>Show me how</em>":`<em data-f="${f[2]}">Download</em>`}</a></li>`).join("");
 if(os){$("get").href=base+mine[2];$("get").textContent="Download for "+mine[0]}
 if(os==="and")$("both").innerHTML="<strong>Your PC needs Desklasso too.</strong> On the PC, open vibexme.github.io/Desklasso and download it there.";
+if(os==="lin")$("both").innerHTML='<strong>On Arch, or want the exact commands?</strong> The <a href="linux.html">Linux guide</a> has them for your distro.';
 if(os==="cros")$("both").innerHTML='<strong>Chromebooks need a few extra steps.</strong> <a href="https://github.com/VibeXme/Desklasso#chromebook">See how to install it</a>.';
 fetch("https://api.github.com/repos/VibeXme/Desklasso/releases/latest").then(r=>r.ok?r.json():Promise.reject()).then(r=>{
  const v=String(r.tag_name).replace(/^v/,""),day=new Date(r.published_at).toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"});
@@ -724,7 +739,7 @@ fetch("https://api.github.com/repos/VibeXme/Desklasso/releases/latest").then(r=>
 const copied=async(b,text)=>{const was=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch{b.textContent="Couldn't copy"}setTimeout(()=>b.textContent=was,2500)};
 /* Desklasso is needed on both devices, so point to the other one as soon as a download starts. */
 const next=()=>{$("both").innerHTML='<strong>Your download should start now.</strong> Next, <a href="#other">get Desklasso on your other device</a>.';$("oh").textContent="Now get it on your "+(os==="and"?"PC":"other device")};
-if(os)$("get").addEventListener("click",next);$("mget").addEventListener("click",next);$("files").addEventListener("click",e=>{if(e.target.closest("a"))next()});
+if(os)$("get").addEventListener("click",next);$("mget").addEventListener("click",next);$("files").addEventListener("click",e=>{if(e.target.closest("a")?.href.startsWith(base))next()});
 const share=os==="and"&&navigator.share;
 if(os==="and"){$("qr").hidden=true;$("oh").textContent="Get it on your PC too";$("op").textContent="Send this page to your PC, or type vibexme.github.io/Desklasso there."}
 if(share)$("copy").textContent="Send this page";

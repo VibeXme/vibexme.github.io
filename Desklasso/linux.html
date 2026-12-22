@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desklasso on Linux: install, host and fix</title>
-<meta name="description" content="Host or watch from Linux with the Desklasso AppImage, .deb, .rpm or Arch package. Install steps, the self-test and fixes for common problems.">
+<meta name="description" content="Host or watch from Linux with the Desklasso AppImage, .deb, .rpm or Arch package. Commands for Arch, Ubuntu, Debian and Fedora, Wayland help and fixes.">
 <link rel="canonical" href="https://vibexme.github.io/Desklasso/linux.html">
 <meta name="theme-color" content="#19dceb">
 <link rel="icon" href="img/vmax-icon.png">
@@ -28,61 +28,80 @@
 <section class="head"><div class="ring" aria-hidden="true"></div><div class="in with3d"><div>
  <a class="crumb" href="./">← Desklasso home</a>
  <h1>Desklasso on Linux</h1>
- <p class="lede">Host or watch from Linux. One AppImage does both on Arch, Fedora, Ubuntu and other recent 64-bit distros.</p>
- <nav class="jump" aria-label="On this page"><a href="#pick">Pick a download</a><a href="#install">Install</a><a href="#test">Self-test</a><a href="#fix">Fixes</a><a href="#known">Not yet done</a></nav>
+ <p class="lede">Host or watch from Linux. Pick your distro once and copy the commands.</p>
+ <nav class="jump" aria-label="On this page"><a href="#setup">Set it up</a><a href="#test">Check your PC</a><a href="#wayland">Wayland</a><a href="#fix">Fixes</a><a href="#known">Not yet done</a></nav>
  </div>
  <div class="stage3d" data-label="3D laptop running the Desklasso self-test. Click to run it again."><canvas data-dist="5.2" data-scene="laptop" aria-hidden="true"></canvas><span class="tip"></span></div>
 </div></section>
 
-<section class="band" id="pick"><div class="in">
- <h2>Pick a download</h2>
- <p class="lede">Every Linux download can host and view. The AppImage is the quickest to try.</p>
- <div class="grid">
-  <div class="tile"><h3>AppImage</h3><p>One file that runs without installing. It carries the video plugins it needs, so it hosts too. It updates itself.</p><p><a href="https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-x86_64.AppImage">Download the AppImage</a></p></div>
-  <div class="tile"><h3>.deb or .rpm</h3><p>For Ubuntu, Debian and Fedora. The package also sets up the virtual keyboard, mouse and controller. Updates ask you first.</p><p><a href="https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-amd64.deb">.deb</a> · <a href="https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-x86_64.rpm">.rpm</a></p></div>
-  <div class="tile"><h3>Arch package</h3><p>Built on your PC with <code>makepkg</code>. It installs every plugin Desklasso needs.</p><p><a href="https://github.com/VibeXme/Desklasso/releases/latest/download/PKGBUILD">PKGBUILD</a> · <a href="https://github.com/VibeXme/Desklasso/releases/latest/download/vmax.install">vmax.install</a></p></div>
+<section class="band" id="setup"><div class="in">
+ <h2>Set it up</h2>
+ <p class="lede">Pick your distro. Every command on this page changes to match.</p>
+ <div class="distros" id="distros" role="radiogroup" aria-label="Your distro">
+  <label><input type="radio" name="distro" value="arch"><b>Arch</b><span>EndeavourOS, CachyOS</span></label>
+  <label><input type="radio" name="distro" value="ubuntu"><b>Ubuntu, Debian</b><span>Mint, Pop!_OS</span></label>
+  <label><input type="radio" name="distro" value="fedora"><b>Fedora</b><span>Workstation, KDE</span></label>
+  <label><input type="radio" name="distro" value="any"><b>Any other distro</b><span>AppImage, no install</span></label>
  </div>
+ <ol class="steps">
+  <li><div><strong>Get Desklasso</strong><div data-for="any"><p>One file with everything in it. The commands download it and open it.</p><pre><code>curl -LO https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-x86_64.AppImage
+chmod +x Desklasso-Linux-x86_64.AppImage
+./Desklasso-Linux-x86_64.AppImage</code></pre><p class="quiet">Rather click? <a href="https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-x86_64.AppImage">Download the AppImage</a> (about 160 MB), then allow it to run in its file properties.</p></div><div data-for="arch"><p>This builds a package on your PC and installs every plugin Desklasso needs.</p><pre><code>sudo pacman -S --needed base-devel
+mkdir -p ~/desklasso &amp;&amp; cd ~/desklasso
+curl -LO https://github.com/VibeXme/Desklasso/releases/latest/download/PKGBUILD
+curl -LO https://github.com/VibeXme/Desklasso/releases/latest/download/vmax.install
+makepkg -si</code></pre><p class="quiet">Also for EndeavourOS, CachyOS and other distros that use Arch's packages.</p></div><div data-for="ubuntu"><p>For Ubuntu 22.04 or later, Debian 12 or later, Linux Mint and Pop!_OS.</p><pre><code>wget https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-amd64.deb
+sudo apt install ./Desklasso-Linux-amd64.deb</code></pre><p class="quiet">Rather click? <a href="https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-amd64.deb">Download the .deb</a> (about 35 MB) and open it.</p></div><div data-for="fedora"><p>For Fedora Workstation and KDE.</p><pre><code>curl -LO https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-x86_64.rpm
+sudo dnf install ./Desklasso-Linux-x86_64.rpm</code></pre><p class="quiet">Rather click? <a href="https://github.com/VibeXme/Desklasso/releases/latest/download/Desklasso-Linux-x86_64.rpm">Download the .rpm</a> (about 35 MB) and open it.</p></div></div></li>
+  <li><div><strong>Open it</strong><div data-for="arch ubuntu fedora"><p>Desklasso is in your app menu now. In a terminal, its command is still <code>vmax</code>, from its old name.</p></div><div data-for="any"><p>The last command above opens it. Later, run that one alone, or double-click the file.</p></div></div></li>
+  <li><div><strong>Let guests control the PC</strong><div data-for="any"><p>Open <b>Host</b> and press <b>Install controller driver</b> once, then sign out and back in. Watching a stream doesn't need this.</p></div><div data-for="arch ubuntu fedora"><p>The package already did this. If guests can watch but not control, sign out and back in once.</p></div></div></li>
+  <li><div><strong>Let your graphics card do the work</strong><p>Without its video driver, hosting runs on the processor, which is slower.</p><div data-for="arch"><div class="gpu"><div><b>Intel</b><span><pre><code>sudo pacman -S intel-media-driver</code></pre></span></div><div><b>AMD</b><span><pre><code>sudo pacman -S mesa</code></pre></span></div><div><b>NVIDIA</b><span>Use NVIDIA's own driver.</span></div></div></div><div data-for="ubuntu"><div class="gpu"><div><b>Intel</b><span><pre><code>sudo apt install intel-media-va-driver-non-free</code></pre></span></div><div><b>AMD</b><span><pre><code>sudo apt install mesa-va-drivers</code></pre></span></div><div><b>NVIDIA</b><span>Use NVIDIA's own driver.</span></div></div><p class="quiet">On Debian, the Intel one is in the non-free section.</p></div><div data-for="fedora"><div class="gpu"><div><b>Intel</b><span><pre><code>sudo dnf install intel-media-driver</code></pre></span></div><div><b>AMD</b><span><pre><code>sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld</code></pre></span></div><div><b>NVIDIA</b><span>Use NVIDIA's own driver.</span></div></div><p class="quiet">Turn on <a href="https://rpmfusion.org/Configuration">RPM Fusion</a> first. These drivers aren't in Fedora itself.</p></div><div data-for="any"><div class="gpu"><div><b>Intel</b><span>Install your distro's Intel media driver, often called <code>intel-media-driver</code>.</span></div><div><b>AMD</b><span>Install Mesa's video drivers, often called <code>mesa-va-drivers</code>.</span></div><div><b>NVIDIA</b><span>Use NVIDIA's own driver.</span></div></div></div></div></li>
+  <li><div><strong>Host or join</strong><p>Press <b>Start hosting</b> and send the invite, or paste one and press <b>Join stream</b>. The <a href="start.html">first stream guide</a> has the details.</p></div></li>
+ </ol>
 </div></section>
 
-<section class="band soft" id="install"><div class="in split">
- <div><h2>Install</h2><p class="lede">Pick your download. The commands go in a terminal in the folder you downloaded to.</p></div>
- <div data-tabs>
-  <div class="tabs" role="tablist" aria-label="Download type"><button role="tab" id="t1" aria-controls="p1">AppImage</button><button role="tab" id="t2" aria-controls="p2">Ubuntu or Debian</button><button role="tab" id="t3" aria-controls="p3">Fedora</button><button role="tab" id="t4" aria-controls="p4">Arch</button></div>
-  <div role="tabpanel" id="p1" aria-labelledby="t1"><p>Make it runnable, then open it.</p><pre><code>chmod +x Desklasso-Linux-x86_64.AppImage
-./Desklasso-Linux-x86_64.AppImage</code></pre></div>
-  <div role="tabpanel" id="p2" aria-labelledby="t2"><pre><code>sudo apt install ./Desklasso-Linux-amd64.deb</code></pre></div>
-  <div role="tabpanel" id="p3" aria-labelledby="t3"><pre><code>sudo dnf install ./Desklasso-Linux-x86_64.rpm</code></pre></div>
-  <div role="tabpanel" id="p4" aria-labelledby="t4"><p>Put <code>PKGBUILD</code> and <code>vmax.install</code> in one folder, then:</p><pre><code>makepkg -si</code></pre></div>
- </div>
-</div></section>
-
-<section class="band" id="test"><div class="in split">
- <div><h2>Check it works</h2><p class="lede">The AppImage has a self-test for screen capture, video encoding and decoding on your PC.</p></div>
- <div><pre><code>./Desklasso-Linux-x86_64.AppImage --self-test</code></pre>
- <ol class="steps"><li><div><strong>Start hosting</strong>Open <b>Host</b> and press <b>Start hosting</b>. On Wayland, your desktop asks which screen to share.</div></li>
- <li><div><strong>Join from another device</strong>Send the invite and press <b>Join stream</b> there. The <a href="start.html">first stream guide</a> has the details.</div></li></ol></div>
-</div></section>
-
-<section class="band ink" id="fix"><div class="in">
- <h2>Fixes</h2>
- <p class="lede">The common problems, and what clears them.</p>
+<section class="band soft" id="test"><div class="in split">
+ <div><h2>Check your PC</h2><p class="lede">The self-test captures your screen, encodes it and decodes it again. It sends nothing anywhere.</p></div>
+ <div><div data-for="any"><pre><code>./Desklasso-Linux-x86_64.AppImage --self-test</code></pre></div><div data-for="arch ubuntu fedora"><pre><code>vmax --self-test</code></pre></div>
  <ul class="list">
-  <li><strong>Viewers can watch but not control the PC</strong>Press <b>Install controller driver</b> on the Host page, then sign out and back in.</li>
-  <li><strong>The viewer is stuck on “Awaiting keyframe”</strong>Your PC is missing the H.264 decoder. Install it for your distro below.</li>
-  <li><strong>The window stays blank with an NVIDIA card</strong>Update to 7.13.1 or later. On an older version, start Desklasso with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> in front of the command.</li>
-  <li><strong>The picture stops because the graphics card fails</strong>From 7.13.1, Desklasso switches to software. That uses more of your processor.</li>
-  <li><strong>Text typed on a phone comes out wrong</strong>On Wayland desktops that don't let apps type text, phone typing needs a US keyboard layout on the PC.</li>
-  <li><strong>Push-to-talk or the overlay keys do nothing in a game</strong>On Wayland these keys only work while Desklasso is in front. On X11 they work everywhere.</li>
- </ul>
- <div data-tabs>
-  <div class="tabs" role="tablist" aria-label="Distro"><button role="tab" id="d1" aria-controls="q1">Arch</button><button role="tab" id="d2" aria-controls="q2">Ubuntu or Debian</button><button role="tab" id="d3" aria-controls="q3">Fedora</button></div>
-  <div role="tabpanel" id="q1" aria-labelledby="d1"><pre><code>sudo pacman -S gst-libav gst-plugins-good gst-plugins-bad gst-plugin-va gst-plugin-gtk</code></pre><p class="note">On Intel graphics, add <code>intel-media-driver</code>.</p></div>
-  <div role="tabpanel" id="q2" aria-labelledby="d2"><pre><code>sudo apt install gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-gl gstreamer1.0-gtk3</code></pre></div>
-  <div role="tabpanel" id="q3" aria-labelledby="d3"><pre><code>sudo dnf install gstreamer1-plugin-openh264 gstreamer1-plugins-good-gtk gstreamer1-plugins-bad-free</code></pre></div>
+  <li><strong>“Captured and encoded … pictures with …”</strong>It works. The name after “with” is the encoder Desklasso will use.</li>
+  <li><strong>That name starts with “Software”</strong>It works, but on the processor. Go back to step 4 for your graphics card.</li>
+  <li><strong>It ends with anything else</strong>The last lines say what is missing. Include the whole text if you <a href="https://github.com/VibeXme/Desklasso/issues">report a problem</a>.</li>
+ </ul></div>
+</div></section>
+
+<section class="band" id="wayland"><div class="in split">
+ <div><h2>Sharing on Wayland</h2><p class="lede">Your desktop asks which screen to share when you start hosting. If it never asks, or sharing fails, its portal is missing.</p></div>
+ <div>
+ <div class="scroll"><table><thead><tr><th scope="col">Desktop</th><th scope="col">Package to install</th></tr></thead><tbody>
+  <tr><th scope="row">GNOME, Budgie, niri</th><td><code>xdg-desktop-portal-gnome</code></td></tr>
+  <tr><th scope="row">KDE Plasma</th><td><code>xdg-desktop-portal-kde</code></td></tr>
+  <tr><th scope="row">Hyprland</th><td><code>xdg-desktop-portal-hyprland</code></td></tr>
+  <tr><th scope="row">COSMIC</th><td><code>xdg-desktop-portal-cosmic</code></td></tr>
+  <tr><th scope="row">Sway, river, Wayfire, labwc</th><td><code>xdg-desktop-portal-wlr</code></td></tr>
+ </tbody></table></div>
+ <p class="note">It also needs <code>pipewire</code> and <code>wireplumber</code>. After installing any of these, sign out and back in. On X11 you can skip this part.</p></div>
+</div></section>
+
+<section class="band ink" id="fix"><div class="in split">
+ <div><h2>Fixes</h2><p class="lede">Pick what you see.</p></div>
+ <div class="fixes">
+  <details><summary>The viewer is stuck on “Awaiting keyframe”</summary><div><p>The H.264 decoder is missing on the PC you watch from.</p><div data-for="arch"><pre><code>sudo pacman -S gst-libav gst-plugins-good gst-plugins-bad gst-plugin-va gst-plugin-gtk</code></pre></div><div data-for="ubuntu"><pre><code>sudo apt install gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-gl gstreamer1.0-gtk3</code></pre></div><div data-for="fedora"><pre><code>sudo dnf install gstreamer1-plugin-openh264 gstreamer1-plugins-good-gtk gstreamer1-plugins-bad-free</code></pre></div><div data-for="any"><p>The AppImage carries its own. Download the newest one and try again.</p></div></div></details>
+  <details><summary>Viewers can watch but not control the PC</summary><div><p>Press <b>Install controller driver</b> on the Host page, then sign out and back in.</p></div></details>
+  <details><summary>The window stays blank with an NVIDIA card</summary><div><p>Update to 7.13.1 or later. On an older version, start it like this:</p><div data-for="any"><pre><code>WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Desklasso-Linux-x86_64.AppImage</code></pre></div><div data-for="arch ubuntu fedora"><pre><code>WEBKIT_DISABLE_DMABUF_RENDERER=1 vmax</code></pre></div></div></details>
+  <details><summary>The AppImage says it needs FUSE or fusermount</summary><div><p>Start it without FUSE. It takes a little longer to open.</p><pre><code>./Desklasso-Linux-x86_64.AppImage --appimage-extract-and-run</code></pre></div></details>
+  <details><summary>Hosting uses a lot of processor</summary><div><p>Desklasso is encoding in software. Install the video driver from step 4, then run the self-test. From 7.13.1 it also switches to software by itself when a graphics card keeps failing.</p></div></details>
+  <details><summary>Text typed on a phone comes out wrong</summary><div><p>On Wayland desktops that don't let apps type text, phone typing needs a US keyboard layout on the PC.</p></div></details>
+  <details><summary>Push-to-talk or the overlay keys do nothing in a game</summary><div><p>On Wayland these keys only work while Desklasso is in front. On X11 they work everywhere.</p></div></details>
  </div>
 </div></section>
 
-<section class="band" id="known"><div class="in split">
+<section class="band" id="keep"><div class="in split">
+ <div><h2>Update or remove</h2></div>
+ <div class="grid two"><div class="tile"><h3>Update</h3><div data-for="any"><p>It downloads new versions by itself and uses them the next time you open it.</p></div><div data-for="ubuntu fedora"><p>Desklasso shows <b>Update now</b> and asks for your password.</p></div><div data-for="arch"><p>Desklasso tells you when there is a new version. Run the commands from step 1 again to install it.</p></div></div><div class="tile"><h3>Remove</h3><div data-for="any"><p>Delete the AppImage file.</p></div><div data-for="arch"><pre><code>sudo pacman -R vmax-bin</code></pre></div><div data-for="ubuntu"><pre><code>sudo apt remove vma-x</code></pre></div><div data-for="fedora"><pre><code>sudo dnf remove vma-x</code></pre></div></div></div>
+</div></section>
+
+<section class="band soft" id="known"><div class="in split">
  <div><h2>Not yet done</h2><p class="lede">Here is what still differs from Windows.</p></div>
  <ul class="list">
   <li><strong>No virtual screen</strong>A Linux PC shares the screens it has.</li>
@@ -92,7 +111,7 @@
   <li><strong>Over the internet</strong>Hosting far away needs a direct connection or a relay from Settings. See <a href="away.html">Play away from home</a>.</li>
  </ul>
 </div></section>
-<section class="band soft"><div class="in"><h2>Keep going</h2><div class="next"><a href="start.html"><b>Your first stream</b><span>Host, invite and join</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay</span></a><a href="https://github.com/VibeXme/Desklasso/issues"><b>Report a problem</b><span>Tell us what broke on your distro</span></a></div></div></section>
+<section class="band"><div class="in"><h2>Keep going</h2><div class="next"><a href="start.html"><b>Your first stream</b><span>Host, invite and join</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay</span></a><a href="https://github.com/VibeXme/Desklasso/issues"><b>Report a problem</b><span>Tell us what broke on your distro</span></a></div></div></section>
 </main>
 <footer class="ink"><div class="in">
  <div><a class="brand" href="./"><img src="img/vmax-icon.png" width="40" height="40" alt="">Desklasso</a><p>Remote desktop and game streaming for Windows, Linux and Android. Made by VibeXme.</p></div>

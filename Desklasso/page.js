@@ -13,6 +13,23 @@ for(const box of document.querySelectorAll("[data-tabs]")){const tabs=[...box.qu
  tabs.forEach((t,i)=>t.onclick=()=>show(i));box.querySelector("[role=tablist]").onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;
   const i=(tabs.findIndex(t=>t.getAttribute("aria-selected")==="true")+d+tabs.length)%tabs.length;show(i);tabs[i].focus()};show(0)}
 }
+/* Linux page: the picked distro (from ?on=arch, the last visit or the browser's name) shows its commands. */
+{
+const box=document.getElementById("distros");
+if(box){const names=["arch","ubuntu","fedora","any"],ua=navigator.userAgent;let was=null;try{was=localStorage.getItem("vmax-distro")}catch{}
+ const first=[new URLSearchParams(location.search).get("on"),was,/Ubuntu/.test(ua)?"ubuntu":/Fedora/.test(ua)?"fedora":"any"].find(n=>names.includes(n));
+ const show=n=>{for(const e of document.querySelectorAll("[data-for]"))e.hidden=!e.dataset.for.split(" ").includes(n)};
+ box.querySelector(`[value=${first}]`).checked=true;show(first);
+ box.onchange=e=>{show(e.target.value);try{localStorage.setItem("vmax-distro",e.target.value)}catch{}}}
+}
+/* Relay data for the picked bitrate and hours: Mbps x 3600 s / 8 bits / 1000. */
+{
+const rate=document.getElementById("rate"),hours=document.getElementById("hours");
+if(rate){const show=()=>{const gb=rate.value*.45*hours.value;document.getElementById("rateo").textContent=rate.value+" Mbps";document.getElementById("hourso").textContent=hours.value+(hours.value==="1"?" hour":" hours");
+  document.getElementById("gb").textContent=(gb<100?gb.toFixed(1):Math.round(gb).toLocaleString("en"))+" GB";
+  document.getElementById("fits").textContent=gb<=10?"Fits in every free plan above that lists a limit.":gb<=1000?"Fits in ExpressTURN's free 1,000 GB a month. Turnix's 10 GB would run out.":"More than ExpressTURN's free 1,000 GB a month."};
+ rate.oninput=hours.oninput=show;show()}
+}
 /* Theme picker: the new colours spread out from the button. */
 {
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches,box=document.getElementById("themes"),det=document.getElementById("theme");

@@ -47,21 +47,22 @@
  <h2>Add a free relay</h2>
  <p class="lede">Do this on the host PC. Desklasso tries the relays in this order and uses the first one that answers.</p>
  <div class="grid">
-  <div class="tile"><h3>1. ExpressTURN</h3><p>The best: 1,000 GB a month free. Sign up for the Free plan at expressturn.com, copy the server address, username and password, then paste them in Desklasso under Settings → Relay → Free relays → 1. ExpressTURN. They save as you type.</p></div>
-  <div class="tile"><h3>2. Turnix</h3><p>A backup with 10 GB a month free. Sign up at turnix.io and create an API token, then paste it in Settings → Relay → 2. Turnix and press Save.</p></div>
-  <div class="tile"><h3>3. Metered</h3><p>A small backup. Sign up at Metered and create a TURN app. In Settings → Relay → 3. Metered, paste the app name (the part before .metered.live) and the API key, then press Save.</p></div>
+  <div class="tile"><h3>1. ExpressTURN</h3><p><b>1,000 GB a month free.</b> Start with this one.</p><ol><li>Sign up for the Free plan at <a href="https://expressturn.com">expressturn.com</a>.</li><li>Copy the server address, username and password.</li><li>Paste them in Desklasso under Settings → Relay → Free relays → 1. ExpressTURN. They save as you type.</li></ol></div>
+  <div class="tile"><h3>2. Turnix</h3><p><b>10 GB a month free.</b> A backup.</p><ol><li>Sign up at <a href="https://turnix.io">turnix.io</a>.</li><li>Create an API token.</li><li>Paste it in Settings → Relay → 2. Turnix and press Save.</li></ol></div>
+  <div class="tile"><h3>3. Metered</h3><p><b>A small backup.</b></p><ol><li>Sign up at <a href="https://dashboard.metered.ca/signup">Metered</a> and create a TURN app.</li><li>In Settings → Relay → 3. Metered, paste the app name (the part before .metered.live) and the API key.</li><li>Press Save.</li></ol></div>
  </div>
- <p class="note">Running your own server? The setup guide on GitHub covers a self-hosted relay and Cloudflare TURN.</p>
+ <p class="note">Running your own server? The <a href="https://github.com/VibeXme/Desklasso/blob/main/SETUP.md">setup guide on GitHub</a> covers a self-hosted relay and Cloudflare TURN.</p>
 </div></section>
 
 <section class="band ink" id="data"><div class="in split">
- <div><h2>How much data</h2><p class="lede">Relays count what passes through them.</p></div>
+ <div><h2>How much data</h2><p class="lede">Relays count what passes through them. A direct connection uses no relay data.</p></div>
  <div>
-  <p style="font:700 clamp(48px,7vw,88px)/1 var(--head);color:var(--accent)">5.4 GB</p>
-  <p class="lede">About what one hour of 1080p at 60 FPS uses through a relay at 12 Mbps. A direct connection uses no relay data.</p>
+  <p style="font:700 clamp(48px,7vw,88px)/1 var(--head);color:var(--accent)" id="gb">5.4 GB</p>
+  <div class="data"><label>Bitrate: <output id="rateo" for="rate">12 Mbps</output><input id="rate" type="range" min="2" max="50" value="12"></label><label>Time a month: <output id="hourso" for="hours">1 hour</output><input id="hours" type="range" min="1" max="100" value="1"></label></div>
+  <p class="lede" id="fits" role="status">About what one hour of 1080p at 60 FPS uses at 12 Mbps.</p>
  </div>
 </div></section>
-<section class="band soft"><div class="in"><h2>Keep going</h2><div class="next"><a href="start.html"><b>Your first stream</b><span>Host, invite and join</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Install, self-test and fixes</span></a><a href="https://github.com/VibeXme/Desklasso/blob/main/SETUP.md"><b>Full setup guide</b><span>Every optional step, on GitHub</span></a></div></div></section>
+<section class="band soft"><div class="in"><h2>Keep going</h2><div class="next"><a href="start.html"><b>Your first stream</b><span>Host, invite and join</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Commands for your distro, and fixes</span></a><a href="https://github.com/VibeXme/Desklasso/blob/main/SETUP.md"><b>Full setup guide</b><span>Every optional step, on GitHub</span></a></div></div></section>
 </main>
 <footer class="ink"><div class="in">
  <div><a class="brand" href="./"><img src="img/vmax-icon.png" width="40" height="40" alt="">Desklasso</a><p>Remote desktop and game streaming for Windows, Linux and Android. Made by VibeXme.</p></div>
