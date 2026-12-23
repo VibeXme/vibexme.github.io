@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're invited to connect | Desklasso</title>
+<meta name="description" content="Open a Desklasso invite: see and control the PC of the person who sent it.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="You're invited to connect with Desklasso">
+<meta property="og:description" content="Open this link on the device you want to watch and play on. Only open invites from people you know.">
+<meta property="og:image" content="https://vibexme.github.io/Desklasso/img/banner.png">
+<meta property="og:site_name" content="Desklasso">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#19dceb">
+<link rel="icon" href="img/vmax-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="page.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top"><div class="in">
+ <a class="brand" href="./"><img src="img/vmax-icon.png" width="40" height="40" alt="">Desklasso</a>
+ <nav aria-label="Guides"><a href="start.html">Your first stream</a><a href="linux.html">Linux</a><a href="away.html">Away from home</a></nav>
+ <a class="btn small" href="./#download">Download</a>
+ <details class="drop theme" id="theme"><summary aria-label="Theme" title="Theme"><i></i></summary><div id="themes" role="radiogroup" aria-label="Theme"></div></details>
+</div></header>
+<main id="main">
+<section class="head"><div class="ring" aria-hidden="true"></div><div class="in">
+ <a class="crumb" href="./">← Desklasso home</a>
+ <h1 id="title">Open your invite in Desklasso</h1>
+ <p class="lede" id="lede">You connect to the computer of the person who sent you this link. Only go on if you know them.</p>
+ <p id="actions" style="margin-top:24px" hidden><a class="btn" id="open" href="./">Open Desklasso</a> <button class="btn line" id="copy" type="button">Copy invite</button></p>
+ <p id="said" role="status"></p>
+ <noscript><p class="note">This page needs JavaScript to read the invite.</p></noscript>
+</div></section>
+
+<section class="band"><div class="in split">
+ <div><h2>Nothing happened?</h2><p class="lede">Desklasso probably isn't on this device yet. It is free.</p>
+ <p class="note">The secret part of your invite stays in this browser. It is not sent to this website.</p></div>
+ <ol class="steps">
+  <li><div><strong>Install Desklasso</strong><a href="./#download">Download it</a> and open it once.</div></li>
+  <li><div><strong>Come back to this page</strong>Press <b>Open Desklasso</b> above. Your browser may ask whether to open the app: allow it.</div></li>
+  <li><div><strong>Or paste the invite</strong>Press <b>Copy invite</b>, then paste it on the <b>Connect</b> page in Desklasso and press <b>Join stream</b>.</div></li>
+ </ol>
+</div></section>
+</main>
+<footer class="ink"><div class="in">
+ <div><a class="brand" href="./"><img src="img/vmax-icon.png" width="40" height="40" alt="">Desklasso</a><p>Remote desktop and game streaming for Windows, Linux, Android and Chromebooks. Made by VibeXme.</p></div>
+ <div><h2>Guides</h2><ul><li><a href="start.html">Your first stream</a></li><li><a href="play-pc-games-on-phone.html">Play PC games on your phone</a></li><li><a href="linux.html">Desklasso on Linux</a></li><li><a href="chromebook.html">Desklasso on a Chromebook</a></li><li><a href="away.html">Play away from home</a></li><li><a href="compare.html">Desklasso and other apps</a></li></ul></div>
+ <div><h2>Support</h2><ul><li><a href="./#help">Fix stutter</a></li><li><a href="https://github.com/VibeXme/Desklasso/releases">All versions</a></li><li><a href="https://github.com/VibeXme/Desklasso/issues">Report a problem</a></li><li><a href="https://github.com/VibeXme/Desklasso">Source on GitHub</a></li></ul></div>
+ <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="license.html">Licence</a></li></ul></div>
+</div></footer>
+<script>
+/* The invite is everything after the #, which browsers keep to themselves. It only ever becomes a vmax://join/ link. */
+{
+const $=id=>document.getElementById(id);
+const read=()=>{
+ const invite=location.hash.slice(1),good=/^[A-Za-z0-9][\w\-.~%!$&'()*+,;=:@/?]{7,2000}$/.test(invite);
+ $("actions").hidden=!good;$("said").textContent="";
+ $("title").textContent=good?"Open your invite in Desklasso":"This invite is incomplete";
+ $("lede").textContent=good?"You connect to the computer of the person who sent you this link. Only go on if you know them.":"Part of the link is missing. Ask the person who sent it to copy it again, and open the whole link.";
+ if(good)$("open").href="vmax://join/"+invite;
+};
+$("copy").onclick=()=>navigator.clipboard.writeText($("open").href).then(()=>$("said").textContent="Copied. Paste it on the Connect page in Desklasso.",()=>$("said").textContent="Copying didn't work. Copy this page's address instead and paste that in Desklasso.");
+addEventListener("hashchange",read);read();
+}
+</script>
+<script src="page.js"></script>
+<script src="page3d.js"></script>
+</body>
+</html>
