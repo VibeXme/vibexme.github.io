@@ -458,6 +458,8 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
  <h3>Your phone as the controls</h3>
  <dl class="spec">
   <div><dt>Your phone is the mouse</dt><dd>Swipe to look around in games, and hold Left or Right to drag or aim.</dd></div>
+  <div><dt>Your mouse, your speed</dt><dd>On Windows and Linux, set the speed for games that lock the mouse, and turn scrolling around.</dd></div>
+  <div><dt>Type text for you</dt><dd>When pasting does not work on the host, Desklasso types the text you copied.</dd></div>
   <div><dt>PC keys on a phone</dt><dd>A key bar adds Ctrl, Alt, Esc and the F keys, plus Alt+Tab and Task Manager in one tap.</dd></div>
   <div><dt>Aim by turning the phone</dt><dd>Turn the phone for small moves, on top of the on-screen controller.</dd></div>
   <div><dt>Pens keep their pressure</dt><dd>Draw on a tablet, and the drawing app on the host gets pressure, tilt and the eraser.</dd></div>
@@ -466,6 +468,8 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
  <dl class="spec">
   <div><dt>Four players, one PC</dt><dd>Everyone gets a controller slot. The first to join also gets the keyboard and mouse.</dd></div>
   <div><dt>You decide what guests touch</dt><dd>Keyboard, mouse and controller each have a switch, and one button takes all control back.</dd></div>
+  <div><dt>Invites that open in one tap</dt><dd>Send the link in WhatsApp, Discord or any other chat. It opens Desklasso, or shows where to get it.</dd></div>
+  <div><dt>A notice when someone knocks</dt><dd>On Windows and Linux, Desklasso tells you when someone wants to connect, even from the tray.</dd></div>
   <div><dt>One-time links</dt><dd>Make a link for one person that expires, and choose if they get the controller, keyboard or mouse.</dd></div>
   <div><dt>Chat, voice and files</dt><dd>Talk while you play, with push-to-talk if you like. Drop files on the stream to send them.</dd></div>
   <div><dt>Point and draw</dt><dd>Draw on the shared screen without taking control. Lines fade after a few seconds.</dd></div>
@@ -608,7 +612,7 @@ $("themes").onchange=e=>{
 /* ---- How it works. A scene is [PC screen, phone screen, device to press, label, x, y, width, height]; the box is in percent of that screen. ---- */
 const hosting=["host","phone-connect","pc","Start hosting",32,76.5,62,8.9];
 const ways=[
- ["Invite link",["On your PC, open Host and press Start hosting.","Copy the invite link and send it.","On the other device, open the link, or paste it into Connect."],"They join right away, with no approval. Only send the link to people you trust.",
+ ["Invite link",["On your PC, open Host and press Start hosting.","Copy the invite link and send it in any chat.","On the other device, tap the link and press Open Desklasso."],"They join right away, with no approval. Only send the link to people you trust.",
   [hosting,["invite","phone-connect","pc","Copy invite link",53.1,41.9,18.6,5.4],["invite","phone-connect","ph","Paste",65.8,29.1,16,5.6]]],
  ["QR code",["On your PC, press Start hosting to show the QR code.","On your phone, open Connect and tap Scan QR.","Point the camera at your PC's screen."],"The QR code is your full invite link, so anyone who scans it can join.",
   [hosting,["invite","phone-connect","ph","Scan QR",83.8,29.1,12.1,5.6],["invite","phone-connect","pc","QR code",34.1,27.1,17.5,20]]],
