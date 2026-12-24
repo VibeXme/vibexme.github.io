@@ -73,7 +73,7 @@ sudo dnf install ./Desklasso-Linux-x86_64.rpm</code></pre><p class="quiet">Rathe
  <ul class="list">
   <li><strong>“Captured and encoded … pictures with …”</strong>It works. The name after “with” is the encoder Desklasso will use.</li>
   <li><strong>That name starts with “Software”</strong>It works, but on the processor. Go back to step 4 for your graphics card.</li>
-  <li><strong>It ends with anything else</strong>The last lines say what is missing. Include the whole text if you <a href="https://github.com/VibeXme/Desklasso/issues">report a problem</a>.</li>
+  <li><strong>It ends with anything else</strong>The last lines say what is missing, from 8.0 with the command that installs it. Include the whole text if you <a href="https://github.com/VibeXme/Desklasso/issues">report a problem</a>.</li>
  </ul></div>
 </div></section>
 
@@ -98,8 +98,8 @@ sudo dnf install ./Desklasso-Linux-x86_64.rpm</code></pre><p class="quiet">Rathe
   <details><summary>The window stays blank with an NVIDIA card</summary><div><p>Update to 7.13.1 or later. On an older version, start it like this:</p><div data-for="any"><pre><code>WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Desklasso-Linux-x86_64.AppImage</code></pre></div><div data-for="arch ubuntu fedora"><pre><code>WEBKIT_DISABLE_DMABUF_RENDERER=1 vmax</code></pre></div></div></details>
   <details><summary>The AppImage says it needs FUSE or fusermount</summary><div><p>Start it without FUSE. It takes a little longer to open.</p><pre><code>./Desklasso-Linux-x86_64.AppImage --appimage-extract-and-run</code></pre></div></details>
   <details><summary>Hosting uses a lot of processor</summary><div><p>Desklasso is encoding in software. Install the video driver from step 4, then run the self-test. From 7.13.1 it also switches to software by itself when a graphics card keeps failing.</p></div></details>
-  <details><summary>Text typed on a phone comes out wrong</summary><div><p>On Wayland desktops that don't let apps type text, phone typing needs a US keyboard layout on the PC.</p></div></details>
-  <details><summary>Push-to-talk or the overlay keys do nothing in a game</summary><div><p>On Wayland these keys only work while Desklasso is in front. On X11 they work everywhere.</p></div></details>
+  <details><summary>Text typed on a phone comes out wrong</summary><div><p>On Wayland desktops that don't let apps type text, phone typing needs a US keyboard layout on the PC. On Sway and Hyprland, installing <code>wtype</code> solves it from 8.0.</p></div></details>
+  <details><summary>Push-to-talk or the overlay keys do nothing in a game</summary><div><p>From 8.0, a Wayland desktop with global shortcuts asks once whether Desklasso may use them. You can change the keys in the desktop's own settings. F6 to F8 still need Desklasso in front. On X11 they all work everywhere.</p></div></details>
  </div>
 </div></section>
 

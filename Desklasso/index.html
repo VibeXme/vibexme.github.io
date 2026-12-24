@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desklasso: free remote desktop and PC game streaming app</title>
-<meta name="description" content="Desklasso (formerly VmaX) is a free remote desktop and game streaming app. Play and control your Windows or Linux PC from an Android phone, a Chromebook or another PC. No account needed.">
+<meta name="description" content="Desklasso (formerly VmaX) is a free remote desktop and game streaming app. Play and control your Windows or Linux PC from an Android phone, a Chromebook or another PC, or invite a friend who joins in their browser. No account needed.">
 <link rel="canonical" href="https://vibexme.github.io/Desklasso/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desklasso","alternateName":"VmaX","url":"https://vibexme.github.io/Desklasso/","image":"https://vibexme.github.io/Desklasso/img/vmax-icon.png","description":"Free remote desktop and game streaming app for Windows, Linux, Android and Chromebooks.","operatingSystem":"Windows, Linux, Android, ChromeOS","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/VibeXme/Desklasso/releases/latest","author":{"@type":"Organization","name":"VibeXme","url":"https://github.com/VibeXme"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta name="theme-color" content="#19dceb">
@@ -381,8 +381,8 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
   <p class="lede">Desklasso streams your Windows or Linux PC to an Android phone or another PC. Share a link, and whoever opens it sees your screen and can use your mouse, keyboard and controller.</p>
   <div class="row"><a class="btn" id="get" href="#download">Download Desklasso</a><a class="btn line" href="#how">See how it works</a></div>
   <p class="facts">Desklasso was called VmaX until December 2026. It is the same app, and installed copies get updates as before.</p>
-  <p class="facts" id="both"><strong>Install Desklasso on both devices:</strong> the PC you share, and the one you watch on.</p>
-  <p class="facts">Free, no account needed. <span id="ver">Version 7.14.1</span>.</p>
+  <p class="facts" id="both"><strong>Install Desklasso on both devices:</strong> the PC you share, and the one you watch on. A friend can also <a href="start.html#browser">join in a browser</a>, without installing it.</p>
+  <p class="facts">Free, no account needed. <span id="ver">Version 8.0.0</span>.</p>
  </div>
  <div>
   <div class="stage" id="demo"><div class="rig">
@@ -447,6 +447,7 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
  <dl class="spec">
   <div><dt>1080p at 60 FPS</dt><dd>That's the default, encoded and decoded on your graphics hardware. Presets go up to 1440p at 120 FPS on a home network.</dd></div>
   <div><dt>Plain answers when it lags</dt><dd>Desklasso names the cause of a stutter while you stream, and suggests a fix.</dd></div>
+  <div><dt>Measure your own PC</dt><dd>A test in Settings streams your screen to itself and shows how many milliseconds each step takes.</dd></div>
   <div><dt>Settings per game</dt><dd>Each game can have its own bitrate, frame rate and on-screen controller.</dd></div>
   <div><dt>A screen that fits</dt><dd>On Windows, a virtual screen in the viewer's size can exist just while they watch. It needs a free driver.</dd></div>
   <div><dt>All of their monitors at once</dt><dd>See every monitor of a Windows host in one picture. New and experimental: between two Windows PCs, put each of theirs on a monitor of your own.</dd></div>
@@ -467,7 +468,8 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
  <h3>With friends</h3>
  <dl class="spec">
   <div><dt>Four players, one PC</dt><dd>Everyone gets a controller slot. The first to join also gets the keyboard and mouse.</dd></div>
-  <div><dt>You decide what guests touch</dt><dd>Keyboard, mouse and controller each have a switch, and one button takes all control back.</dd></div>
+  <div><dt>You decide what guests touch</dt><dd>Keyboard, mouse and controller each have a switch, and one button, or Ctrl+Shift+Backspace, takes all control back.</dd></div>
+  <div><dt>Join in a browser</dt><dd>Send a browser link, and your friend plays without installing anything. <a href="start.html#browser">See how</a>.</dd></div>
   <div><dt>Invites that open in one tap</dt><dd>Send the link in WhatsApp, Discord or any other chat. It opens Desklasso, or shows where to get it.</dd></div>
   <div><dt>A notice when someone knocks</dt><dd>On Windows and Linux, Desklasso tells you when someone wants to connect, even from the tray.</dd></div>
   <div><dt>One-time links</dt><dd>Make a link for one person that expires, and choose if they get the controller, keyboard or mouse.</dd></div>
@@ -527,11 +529,12 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
  <div class="safe">
   <div><h3>What Desklasso does</h3><ul>
    <li><strong>Encrypts the session</strong>On with the default connection setting. The optional Legacy Raw UDP mode isn't encrypted.</li>
-   <li><strong>Checks who it talks to</strong>Each device verifies the other's certificate, so neither trusts an unknown computer.</li>
+   <li><strong>Checks who it talks to</strong>The invite link carries the host's own key, so another computer can't answer in its place.</li>
    <li><strong>Asks you about codes</strong>Someone who types only the short code waits until you allow them. Both screens show the same number, so you know it's them.</li>
-   <li><strong>Keeps your screen private</strong>No ads, no analytics, and we don't record or store your screen. <a href="privacy.html">Read the privacy policy</a>.</li></ul></div>
+   <li><strong>Keeps your screen private</strong>No ads, no analytics, and we don't record or store your screen. <a href="privacy.html">Read the privacy policy</a>, or <a href="https://github.com/VibeXme/Desklasso/blob/main/SECURITY_AND_PROTOCOL.md">how the security works, limits included</a>.</li></ul></div>
   <div><h3>What stays up to you</h3><ul>
    <li><strong>Guard the invite link</strong>Treat it like a password. Whoever has the full link joins right away while you're hosting. For one guest, a one-time link is safer.</li>
+   <li><strong>Use the app for anything sensitive</strong>The page a browser guest opens comes through Cloudflare, so you trust Cloudflare too. Picture and input still go directly between you.</li>
    <li><strong>Use a strong account password</strong>With Always available on, your account opens your PC without a code.</li>
    <li><strong>Get it from here</strong>Desklasso isn't code-signed, so Windows shows “Unknown publisher”. Download it only from this page or the GitHub releases page.</li>
    <li><strong>Answer Windows' own prompts at the PC</strong>Guests can't reach Yes/No administrator prompts and the lock screen, unless you install Desklasso's optional service.</li></ul></div>
@@ -566,7 +569,7 @@ footer p{color:var(--ink-mid);font-size:15px;max-width:32ch}
   <details><summary>Can someone join without me knowing?</summary><p>With the default settings they need your invite link, your own Desklasso account, or to be a friend you share the computer with.</p></details>
   <details><summary>Can I host from Linux?</summary><p>Yes, with any of the Linux downloads. The AppImage hosts too, on Arch, Fedora, Ubuntu and other recent distros. On Wayland your desktop asks which screen to share. The <a href="linux.html">Linux guide</a> covers installing, the self-test and fixes.</p></details>
   <details><summary>How do I get updates?</summary><p>Desklasso looks for new versions by itself. Windows and the Linux AppImage download the update and use it the next time you open Desklasso. Android, .deb and .rpm show Update now and ask you to confirm. If Android refuses an update, uninstall Desklasso and install the new version.</p></details>
-  <details><summary>Is there a Mac or iPhone version?</summary><p>Not at the moment. Desklasso hosts on Windows and Linux, and you can view from Windows, Android, Linux and Chromebooks.</p></details>
+  <details><summary>Is there a Mac or iPhone version?</summary><p>There is no app for them, but they can join in a browser. The host makes a <a href="start.html#browser">browser link</a>, and you open it in Safari or Chrome. This is new in 8.0 and hasn't been tried on a real iPhone, iPad or Mac yet. A Mac can't be the PC you share.</p></details>
   <details><summary>What does it cost?</summary><p>Nothing. Desklasso is free to download and has no ads.</p></details>
  </div></div>
  <nav class="pagecards" aria-label="Guides"><a href="start.html"><b>Your first stream</b><span>Host, invite and join in four steps</span></a><a href="play-pc-games-on-phone.html"><b>Play PC games on your phone</b><span>Touch controls, controllers and data use</span></a><a href="linux.html"><b>Desklasso on Linux</b><span>Commands for your distro, and fixes</span></a><a href="chromebook.html"><b>Desklasso on a Chromebook</b><span>Install it, control your PC, share the screen</span></a><a href="away.html"><b>Play away from home</b><span>Add a free relay in three minutes</span></a><a href="compare.html"><b>Desklasso and other apps</b><span>Next to Parsec, Moonlight and Steam Link</span></a></nav>
@@ -725,7 +728,7 @@ const files=[["Windows","Host or view. Windows 10 and 11, one file, no installer
 const ua=navigator.userAgent,lin=/Ubuntu/.test(navigator.userAgent)?"Desklasso-Linux-amd64.deb":/Fedora/.test(navigator.userAgent)?"Desklasso-Linux-x86_64.rpm":"Desklasso-Linux-x86_64.AppImage",os=/CrOS/.test(ua)?"cros":/Android/i.test(ua)?"and":/Windows/i.test(ua)?"win":/Linux|X11/i.test(ua)?"lin":"";
 const mine=files.find(f=>os==="lin"?f[2]===lin:f[3]&&f[3]===os)||files[0];
 $("mname").textContent="Desklasso for "+mine[0];
-$("mtext").textContent=mine[1]+(os?"":" Desklasso doesn't run on Mac or iPhone yet, so get this for the PC you want to share.");
+$("mtext").textContent=mine[1]+(os?"":" There is no app for Mac or iPhone, so get this for the PC you want to share. You can join it from here with a browser link.");
 $("mget").href=base+mine[2];
 $("files").innerHTML=files.filter(f=>f!==mine).map(f=>`<li><a href="${f[2]==="PKGBUILD"?"linux.html?on=arch":base+f[2]}"><strong>${f[0]}</strong><span>${f[1]}</span>${f[2]==="PKGBUILD"?"<em>Show me how</em>":`<em data-f="${f[2]}">Download</em>`}</a></li>`).join("");
 if(os){$("get").href=base+mine[2];$("get").textContent="Download for "+mine[0]}

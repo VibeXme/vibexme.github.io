@@ -36,7 +36,7 @@
  <a class="crumb" href="./">← Desklasso home</a>
  <h1>Your first stream</h1>
  <p class="lede">No setup needed. Install Desklasso on both devices, press Host, send the invite, and the other side presses Join.</p>
- <nav class="jump" aria-label="On this page"><a href="#steps">Four steps</a><a href="#check">Check the connection</a><a href="#control">Who controls what</a></nav>
+ <nav class="jump" aria-label="On this page"><a href="#steps">Four steps</a><a href="#browser">Join in a browser</a><a href="#check">Check the connection</a><a href="#control">Who controls what</a></nav>
  </div>
  <div class="stage3d" data-label="3D monitor and phone. Click to send input to the PC."><canvas data-dist="4.9" data-scene="link" aria-hidden="true"></canvas><span class="tip"></span></div>
 </div></section>
@@ -51,10 +51,19 @@
  </ol>
 </div></section>
 
+<section class="band soft" id="browser"><div class="in split">
+ <div><h2>Join in a browser</h2><p class="lede">Your friend doesn't have to install anything. New in 8.0: the PC you share needs that version.</p></div>
+ <div><ol class="steps">
+  <li><div><strong>Make the link on the PC</strong>While you host, open <b>One-time link</b> on the Host page. Choose <b>Browser (no install)</b>, pick what your friend may use, and press <b>Create link</b>.</div></li>
+  <li><div><strong>Your friend opens it</strong>It is made for Chrome, Edge, Firefox and Safari, on a computer, phone or tablet. Mouse, keyboard, touch and controllers work where the browser allows them.</div></li>
+ </ol>
+ <p class="note">So far this has only been tried in Chrome's engine, not on a real iPhone, iPad or Mac. If something is off, <a href="https://github.com/VibeXme/Desklasso/issues">tell us</a>. The page comes through Cloudflare, while picture and input go directly between you. Use the app on both sides for anything sensitive.</p></div>
+</div></section>
+
 <section class="band ink" id="check"><div class="in split">
  <div><h2>Check the connection</h2><p class="lede">Open the overlay while you stream. It tells you how the two devices found each other.</p></div>
  <ul class="list">
-  <li><strong>Direct IPv6 or Direct IPv4</strong>The best case. Your devices talk straight to each other.</li>
+  <li><strong>Direct LAN, Direct P2P or Direct Mesh</strong>The best case. Your devices talk straight to each other: at home, over the internet, or through your own Tailscale, ZeroTier or WireGuard network.</li>
   <li><strong>Relay</strong>The backup is working. Far-away streams are smoother with your own free relay, set up in <a href="away.html">three minutes</a>.</li>
   <li><strong>Stutter on 2.4 GHz Wi-Fi</strong>Move the host to Ethernet or 5 GHz Wi-Fi. A relay can't fix bad Wi-Fi.</li>
  </ul>
@@ -65,7 +74,7 @@
  <p class="lede">You stay in charge of your PC the whole time.</p>
  <div class="grid pair">
   <div class="tile"><h3>Four players, one PC</h3><p>Everyone gets a controller slot. The first to join also gets the keyboard and mouse.</p></div>
-  <div class="tile"><h3>A switch for each input</h3><p>Keyboard, mouse and controller each have a switch, and one button takes all control back.</p></div>
+  <div class="tile"><h3>A switch for each input</h3><p>Keyboard, mouse and controller each have a switch, and one button, or Ctrl+Shift+Backspace, takes all control back.</p></div>
   <div class="tile"><h3>Your phone is the mouse</h3><p>Swipe to look around in games, and hold Left or Right to drag or aim. A key bar adds Esc, Ctrl, Alt and the F keys.</p></div>
   <div class="tile"><h3>Prompts stay at the PC</h3><p>Windows' Yes/No administrator prompts and the lock screen can't be controlled remotely, unless you install Desklasso's optional service. Answer those at the PC.</p></div>
  </div>
