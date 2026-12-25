@@ -23,7 +23,8 @@
   if (!out.get("state")) {
     msg.textContent = "Start Google sign-in from the Desklasso app.";
   } else {
-    const link = "vmax://auth?" + out;
+    // Desklasso 8.2+ marks its sign-in with "dl." and listens on desklasso://; older copies listen on vmax://.
+    const link = (out.get("state").startsWith("dl.") ? "desklasso" : "vmax") + "://auth?" + out;
     const go = document.getElementById("go");
     go.href = link;
     go.style.display = "inline-block";
